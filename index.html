@@ -187,9 +187,10 @@
 
     <!-- HEADER PRINCIPALE -->
     <header class="max-w-6xl mx-auto my-3 text-center animate-fade">
-        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-900/80 border border-amber-500/30 text-[10px] md:text-xs font-mono font-bold text-amber-400 mb-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-            FC 27 SPECIAL EDITION • MOBILE ADAPTIVE
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-slate-900/80 border border-amber-500/30 text-[10px] md:text-xs font-mono font-bold text-amber-400 mb-1.5">
+            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span id="cloud-status-text">FC 27 SPECIAL EDITION • SYNC...</span>
+            <button onclick="caricaDatiDaGoogle(true)" title="Aggiorna dati dal Cloud" class="ml-1 text-sky-400 hover:text-white transition">↻</button>
         </div>
         <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-500 font-sport tracking-wider drop-shadow-md">
             FANTACALCETTO HUB
@@ -199,7 +200,7 @@
         </p>
     </header>
 
-    <!-- NAVIGATION BAR (TESTI PULITI, FLUIDA E SENZA EMOJI) -->
+    <!-- NAVIGATION BAR -->
     <nav class="max-w-6xl mx-auto mb-5 glass-panel-gold p-1 md:p-1.5 rounded-2xl flex justify-between gap-1 sticky top-2 z-40 shadow-xl animate-fade overflow-x-auto scrollbar-none">
         <button onclick="switchTab('matchday')" id="btn-matchday" class="tab-btn flex-1 min-w-[70px] md:min-w-[85px] py-2 md:py-2.5 rounded-xl font-bold text-[11px] md:text-xs transition text-amber-400 bg-slate-800/90 shadow whitespace-nowrap">
             Match Hub
@@ -241,7 +242,7 @@
             <div id="storico-partite" class="space-y-2.5"></div>
         </section>
 
-        <!-- TAB: SONDAGGI 2.0 (DATA/ORA E PRESENZE CON SCADENZE) -->
+        <!-- TAB: SONDAGGI 2.0 -->
         <section id="tab-sondaggi" class="tab-content hidden space-y-4 md:space-y-6">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                 <h2 class="text-lg md:text-xl font-bold text-white font-sport">SONDAGGI UFFICIALI</h2>
@@ -326,7 +327,7 @@
         </div>
     </div>
 
-    <!-- MODALE SCHEDA DETTAGLIATA GIOCATORE (3 SEZIONI SPECIFICHE - SIMMETRIA 100%) -->
+    <!-- MODALE SCHEDA DETTAGLIATA GIOCATORE -->
     <div id="player-detail-modal" class="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center hidden p-3">
         <div class="glass-panel-gold rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
             <button onclick="closePlayerDetail()" class="absolute top-3 right-3 text-slate-400 hover:text-white text-3xl font-bold">&times;</button>
@@ -334,7 +335,7 @@
         </div>
     </div>
 
-    <!-- MODALE AMMINISTRATORE (DIVISO IN 3 MACRO-SEZIONI PULITE) -->
+    <!-- MODALE AMMINISTRATORE -->
     <div id="admin-modal" class="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center hidden p-2 sm:p-4">
         <div class="glass-panel border-slate-700 rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl relative max-h-[95vh] overflow-y-auto">
             <button onclick="closeAdmin()" class="absolute top-3 right-3 text-slate-400 hover:text-white text-3xl font-bold z-50">&times;</button>
@@ -343,12 +344,12 @@
                 <div class="w-14 h-14 bg-rose-950/60 border border-rose-500/40 rounded-full flex items-center justify-center mx-auto text-2xl">🔒</div>
                 <h3 class="text-xl font-bold text-rose-500 font-sport">ACCESSO AMMINISTRATORE</h3>
                 <p class="text-xs text-slate-400">Inserisci la password di controllo</p>
-                <input type="password" id="admin-pass" placeholder="Password..." class="w-full max-w-xs bg-slate-900 text-white p-2.5 rounded-xl border border-slate-700 text-center text-sm outline-none focus:border-rose-500">
+                <input type="password" id="admin-pass" onkeydown="if(event.key==='Enter') verificaAdmin()" placeholder="Password..." class="w-full max-w-xs bg-slate-900 text-white p-2.5 rounded-xl border border-slate-700 text-center text-sm outline-none focus:border-rose-500">
                 <button onclick="verificaAdmin()" class="block w-full max-w-xs mx-auto bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl transition text-xs">Sblocca Centro di Comando</button>
             </div>
 
             <div id="admin-dashboard" class="hidden space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-700 pb-2.5">
+                <div class="flex items-center justify-between border-b border-slate-700 pb-2.5 pr-8">
                     <h3 class="text-lg md:text-xl font-bold text-emerald-400 font-sport">
                         CENTRO DI COMANDO TATTICO
                     </h3>
@@ -357,7 +358,7 @@
                     </button>
                 </div>
 
-                <!-- ADMIN TABS DI NAVIGAZIONE A 3 SCHEDE -->
+                <!-- ADMIN TABS -->
                 <div class="flex gap-1.5 border-b border-slate-800 pb-2 overflow-x-auto scrollbar-none">
                     <button onclick="switchAdminTab('partite')" id="btn-adm-partite" class="adm-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 whitespace-nowrap">
                         1. Gestione Partite
@@ -430,14 +431,15 @@
                                 <label class="text-[10px] text-slate-400 block mb-0.5">Scadenza Sondaggio:</label>
                                 <input type="datetime-local" id="admin-sond-scadenza" class="w-full bg-slate-950 p-2 text-xs rounded border border-slate-700 text-white">
                             </div>
-                            <div class="flex items-end">
-                                <button onclick="adminCreaSondaggio2()" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-2 rounded-lg">Pubblica Sondaggio Multiplo</button>
+                            <div class="flex items-end gap-2">
+                                <button onclick="adminCreaSondaggio2()" class="flex-1 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-2 rounded-lg">Pubblica Sondaggio Orari</button>
+                                <button onclick="adminResettaPresenze()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg">Azzera Presenze</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SEZIONE 3: DATABASE & MODIFICHE GENERALI (ANAGRAFICA, CAMPI, STORICO, QUICK EDIT) -->
+                <!-- SEZIONE 3: DATABASE & MODIFICHE GENERALI -->
                 <div id="adm-sec-database" class="adm-sec hidden space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <!-- ANAGRAFICA SQUADRA -->
@@ -471,7 +473,6 @@
                         <!-- CAMPI DI GIOCO -->
                         <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
                             <h4 class="font-bold text-white mb-2 border-b border-slate-700 pb-1.5 text-xs sm:text-sm">CAMPI DI GIOCO</h4>
-                            <input type="hidden" id="edit-campo-old-name" value="">
                             <div class="grid grid-cols-2 gap-2 mb-2">
                                 <input type="text" id="add-campo-nome" placeholder="Nome" class="p-1.5 bg-slate-950 text-white rounded text-xs border border-slate-700">
                                 <input type="text" id="add-campo-foto" placeholder="Asset Foto (campopr.webp)" class="p-1.5 bg-slate-950 text-white rounded text-xs border border-slate-700">
@@ -489,7 +490,7 @@
 
                     <!-- SOVRASCRITTURA STATISTICHE RAPIDE -->
                     <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-                        <h4 class="font-bold text-orange-400 mb-2 border-b border-slate-700 pb-1.5 text-xs sm:text-sm">SOVRASCRITTURA RAPIDA STATISTICHE</h4>
+                        <h4 class="font-bold text-orange-400 mb-2 border-b border-slate-700 pb-1.5 text-xs sm:text-sm">SOVRASCRITTURA RAPIDA STATISTICHE TOTALI</h4>
                         <select id="quick-edit-select" onchange="caricaModificaRapida()" class="w-full p-2 bg-slate-950 text-white text-xs rounded border border-slate-700 mb-2 outline-none">
                             <option value="">-- Seleziona Giocatore --</option>
                         </select>
@@ -517,10 +518,13 @@
     <!-- CONTENITORE TOAST -->
     <div id="toast-container"></div>
 
-    <!-- JAVASCRIPT ENGINE CORE -->
+    <!-- JAVASCRIPT ENGINE CORE V10 -->
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDR9JHVewdoiQAsooCLui5OWdTns4gXCStGeEBTay-cidYiW9GNk_4DgljCinFjVC9Hg/exec";
+        const ADMIN_PASS = "Calcetto2026"; // Password unificata ovunque
         const fallbackImg = "https://placehold.co/200x200/1e293b/ffffff?text=FOTO";
+        
+        let isAdminAuthenticated = false;
         let editStoricoIndex = -1;
         let selectedSwapPlayer = null;
         let isMatchHubEditMode = false;
@@ -546,12 +550,12 @@
             return 'Montella';
         }
 
-        // MODULI TATTICI DISPONIBILI
+        // MODULI TATTICI CORRETTI
         const MODULI_TATTICI = {
             4: [
                 { nome: '1-2-1', righe: [1, 2, 1] },
-                { nome: '2-1-1', righe: [1, 2, 1] },
-                { nome: '1-1-2', righe: [1, 1, 2] }
+                { nome: '1-1-2', righe: [1, 1, 2] },
+                { nome: '2-1-1', righe: [2, 1, 1] }
             ],
             5: [
                 { nome: '1-2-2', righe: [1, 2, 2] },
@@ -581,6 +585,22 @@
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 2800);
         };
+
+        function setCloudStatus(state) {
+            const dot = document.getElementById('cloud-status-dot');
+            const txt = document.getElementById('cloud-status-text');
+            if (!dot || !txt) return;
+            if (state === 'online') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                txt.innerText = 'FC 27 SPECIAL EDITION • CLOUD ONLINE';
+            } else if (state === 'syncing') {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+                txt.innerText = 'FC 27 SPECIAL EDITION • SYNC IN CORSO...';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                txt.innerText = 'FC 27 SPECIAL EDITION • MODALITÀ OFFLINE';
+            }
+        }
 
         // ESAGONI PLAYSTYLES VETTORIALI SATINATI FC 27
         const HEX_PLAYSTYLES = {
@@ -645,18 +665,18 @@
             `;
         }
 
-        // DATABASE INIZIALE CON MAPPATURA ESATTA
+        // DATABASE INIZIALE ALLINEATO AL GOOGLE SHEET (Davidone ID 1, Armandosky 5133.jpg)
         const initData = {
-            ultimoAggiornamento: Date.now(),
+            ultimoAggiornamento: 0,
             giocatori: [
-                { id: 1, nome: "Bonetti", ruolo: "DIF", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "bonetti.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
+                { id: 1, nome: "Davidone", ruolo: "DIF", paese: "Castelfranci", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "davidone.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
                 { id: 2, nome: "Franco", ruolo: "ATT", paese: "Ponteromito", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "franco.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
                 { id: 3, nome: "Jack", ruolo: "ATT", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "jack.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
-                { id: 4, nome: "Davidone", ruolo: "DIF", paese: "Castelfranci", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "davidone.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
+                { id: 4, nome: "Bonetti", ruolo: "DIF", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "bonetti.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
                 { id: 5, nome: "Cristofer", ruolo: "CEN", paese: "Lioni", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "cristofer.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
                 { id: 6, nome: "Schivonsky", ruolo: "POR", paese: "Castelfranci", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "schivonsky.webp", por: true, totw: 0, presenzeTOTW: 0, voti: [] },
                 { id: 7, nome: "Carbone", ruolo: "CEN", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "carbone.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
-                { id: 8, nome: "Armandosky", ruolo: "ATT", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
+                { id: 8, nome: "Armandosky", ruolo: "ATT", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "5133.jpg", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
                 { id: 9, nome: "Checco", ruolo: "ATT", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "checco.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
                 { id: 10, nome: "Edoardo", ruolo: "CEN", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "edoardo.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
                 { id: 11, nome: "Gerardo", ruolo: "CEN", paese: "Montella", gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0, mvp: 0, vinte: 0, pareggiate: 0, perse: 0, foto: "gerrywebp.webp", por: false, totw: 0, presenzeTOTW: 0, voti: [] },
@@ -687,71 +707,64 @@
             storico: []
         };
 
+        // Recupero pulito senza resuscitare giocatori eliminati da vecchie chiavi V7/V8
         function recuperaDatabase() {
-            let v9 = localStorage.getItem('fantaHubV9');
-            let v8 = localStorage.getItem('fantaHubV8');
-            let v7 = localStorage.getItem('fantaHubV7');
-
-            let parsedV8 = null, parsedV9 = null, parsedV7 = null;
-            try { if (v8) parsedV8 = JSON.parse(v8); } catch(e) {}
-            try { if (v9) parsedV9 = JSON.parse(v9); } catch(e) {}
-            try { if (v7) parsedV7 = JSON.parse(v7); } catch(e) {}
-
-            let candidati = [parsedV8, parsedV9, parsedV7].filter(Boolean);
-            if (candidati.length === 0) return JSON.parse(JSON.stringify(initData));
-
-            candidati.sort((a, b) => {
-                let pA = (a.giocatori ? a.giocatori.length : 0) + (a.storico ? a.storico.length * 5 : 0);
-                let pB = (b.giocatori ? b.giocatori.length : 0) + (b.storico ? b.storico.length * 5 : 0);
-                return pB - pA;
-            });
-
-            let best = candidati[0];
-
-            candidati.forEach(source => {
-                if (source.giocatori) {
-                    source.giocatori.forEach(srcG => {
-                        let esiste = best.giocatori.find(bg => bg.id === srcG.id || bg.nome.toLowerCase() === srcG.nome.toLowerCase());
-                        if (!esiste) {
-                            best.giocatori.push(srcG);
-                        }
-                    });
-                }
-                if (source.storico && source.storico.length > (best.storico ? best.storico.length : 0)) {
-                    best.storico = source.storico;
-                }
-            });
-
-            return best;
+            const v10 = localStorage.getItem('fantaHubV10');
+            if (v10) {
+                try { return JSON.parse(v10); } catch (e) {}
+            }
+            const v9 = localStorage.getItem('fantaHubV9');
+            if (v9) {
+                try { return JSON.parse(v9); } catch (e) {}
+            }
+            return JSON.parse(JSON.stringify(initData));
         }
 
         let DB = recuperaDatabase();
 
+        // Riduzione peso oggetti giocatore dentro storico/matchAttivo per evitare il limite di 50.000 caratteri di Google Sheets
+        function slimPlayer(p) {
+            if (!p) return null;
+            return {
+                id: p.id,
+                nome: p.nome,
+                ruolo: p.ruolo,
+                foto: p.foto || "",
+                por: !!p.por,
+                paese: p.paese || getPaeseUfficiale(p.nome)
+            };
+        }
+
         function sanificaDatabase() {
-            if (!DB.giocatori) DB.giocatori = initData.giocatori;
+            if (!Array.isArray(DB.giocatori) || DB.giocatori.length === 0) {
+                DB.giocatori = JSON.parse(JSON.stringify(initData.giocatori));
+            }
             DB.giocatori.forEach(g => {
-                if (g.gol === undefined) g.gol = 0;
-                if (g.assist === undefined) g.assist = 0;
-                if (g.autogol === undefined) g.autogol = 0;
-                if (g.rigoriParati === undefined) g.rigoriParati = 0;
-                if (g.rigoriSbagliati === undefined) g.rigoriSbagliati = 0;
-                if (g.vinte === undefined) g.vinte = 0;
-                if (g.pareggiate === undefined) g.pareggiate = 0;
-                if (g.perse === undefined) g.perse = 0;
-                if (g.mvp === undefined) g.mvp = 0;
-                if (g.por === undefined) g.por = (g.ruolo === "POR");
-                if (g.totw === undefined) g.totw = 0;
-                if (g.presenzeTOTW === undefined) g.presenzeTOTW = g.totw || 0;
-                // Fix foto errata Carbone su Giuseppe CP
+                g.gol = Number(g.gol) || 0;
+                g.assist = Number(g.assist) || 0;
+                g.autogol = Number(g.autogol) || 0;
+                g.rigoriParati = Number(g.rigoriParati) || 0;
+                g.rigoriSbagliati = Number(g.rigoriSbagliati) || 0;
+                g.vinte = Number(g.vinte) || 0;
+                g.pareggiate = Number(g.pareggiate) || 0;
+                g.perse = Number(g.perse) || 0;
+                g.mvp = Number(g.mvp) || 0;
+                g.por = g.por !== undefined ? !!g.por : (g.ruolo === "POR");
+                g.totw = Number(g.totw) || 0;
+                g.presenzeTOTW = Number(g.presenzeTOTW) || g.totw;
                 if (g.nome.toLowerCase().includes('giuseppe cp') && (g.foto || '').includes('carbone')) {
                     g.foto = '';
                 }
-                // Assegna il paese ufficiale corretto
-                g.paese = getPaeseUfficiale(g.nome);
+                if (g.nome.toLowerCase().includes('armandosky') && !g.foto) {
+                    g.foto = '5133.jpg';
+                }
+                g.paese = g.paese || getPaeseUfficiale(g.nome);
                 if (!Array.isArray(g.voti)) g.voti = [];
             });
 
-            if (!DB.campi || DB.campi.length === 0) DB.campi = initData.campi;
+            if (!Array.isArray(DB.campi) || DB.campi.length === 0) {
+                DB.campi = JSON.parse(JSON.stringify(initData.campi));
+            }
             DB.campi.forEach(c => {
                 if (c.nome.toLowerCase().includes("rumito") || c.nome.toLowerCase().includes("ponteromito")) {
                     c.nome = "Ponte Romito";
@@ -759,27 +772,37 @@
                 }
             });
 
-            if (!DB.sondaggi) DB.sondaggi = initData.sondaggi;
-            if (!DB.votiMVP) DB.votiMVP = {};
-            if (!DB.storico) DB.storico = [];
+            if (!DB.sondaggi || !DB.sondaggi.orari || !DB.sondaggi.presenze) {
+                DB.sondaggi = JSON.parse(JSON.stringify(initData.sondaggi));
+            }
+            if (!DB.votiMVP || typeof DB.votiMVP !== 'object') DB.votiMVP = {};
+            if (!Array.isArray(DB.storico)) DB.storico = [];
+
+            // Compressione preventiva dello storico per risparmiare spazio su Google Sheets
+            DB.storico.forEach(m => {
+                if (Array.isArray(m.sqA)) m.sqA = m.sqA.map(slimPlayer);
+                if (Array.isArray(m.sqB)) m.sqB = m.sqB.map(slimPlayer);
+                if (m.allA) m.allA = slimPlayer(m.allA);
+                if (m.allB) m.allB = slimPlayer(m.allB);
+            });
         }
 
         // ==========================================
-        // CALCOLO VOTI ARBITRALI (JACK ESATTAMENTE A 8.8)
+        // CALCOLO VOTI ARBITRALI & RICALCOLO RISPETTOSO
         // ==========================================
         function calcolaVotoArbitrale(d, won) {
             let base = 6.0;
             base += (d.gol || 0) * 0.35;
             base += (d.assist || 0) * 0.25;
             base += (d.rigoriParati || 0) * 0.70;
-            base += won ? 0.40 : 0.0; // MVP non influenza il voto di partita!
+            base += won ? 0.40 : 0.0;
             base -= (d.rigoriSbagliati || 0) * 0.40;
             base -= (d.autogol || 0) * 0.50;
             return parseFloat(Math.min(10.0, Math.max(4.0, base)).toFixed(1));
         }
 
         function calcolaPunteggioTOTW(dettaglio, won, isPor) {
-            let voto = dettaglio.voto !== undefined ? dettaglio.voto : 6.0;
+            let voto = dettaglio.voto !== undefined ? Number(dettaglio.voto) : 6.0;
             let score = (voto * 10) +
                 ((dettaglio.gol || 0) * 5) +
                 ((dettaglio.assist || 0) * 3) -
@@ -790,78 +813,76 @@
             return score;
         }
 
-        function ricalibraTuttiIVotiStorici() {
+        // Calcola il voto automatico SOLO se il voto non è già stato inserito nel tabellino
+        function verificaVotiStorici(forzaRicalcolo = false) {
             DB.storico.forEach(m => {
                 let haVintoA = m.golA > m.golB;
                 let haVintoB = m.golB > m.golA;
 
-                const ricalcolaDett = (sq, dett, won) => {
+                const assicuratiVoto = (sq, dett, won) => {
                     if (!dett) return;
                     sq.forEach(p => {
                         if (!dett[p.id]) dett[p.id] = { gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0 };
                         let d = dett[p.id];
-                        d.voto = calcolaVotoArbitrale(d, won);
+                        if (forzaRicalcolo || d.voto === undefined || d.voto === null || isNaN(d.voto)) {
+                            d.voto = calcolaVotoArbitrale(d, won);
+                        }
                     });
                 };
 
-                ricalcolaDett(m.sqA, m.dettA, haVintoA);
-                ricalcolaDett(m.sqB, m.dettB, haVintoB);
+                assicuratiVoto(m.sqA, m.dettA, haVintoA);
+                assicuratiVoto(m.sqB, m.dettB, haVintoB);
             });
         }
 
-        // ==========================================
-        // RICALCOLO STATISTICHE & TOTW AUTOMATICO
-        // ==========================================
+        // Ricalcola le statistiche preservando eventuali bonus/statistiche pregresse (offsetStats)
         function ricalcolaStatisticheGlobali() {
+            verificaVotiStorici(false);
+
+            // Mappa temporanea delle statistiche maturate nei match in DB.storico
+            const storStats = {};
             DB.giocatori.forEach(g => {
-                g.gol = 0;
-                g.assist = 0;
-                g.autogol = 0;
-                g.rigoriParati = 0;
-                g.rigoriSbagliati = 0;
-                g.vinte = 0;
-                g.pareggiate = 0;
-                g.perse = 0;
-                g.mvp = 0;
-                g.voti = [];
-                g.totw = 0;
-                g.presenzeTOTW = 0;
+                storStats[g.id] = {
+                    gol: 0, assist: 0, autogol: 0, rigoriParati: 0, rigoriSbagliati: 0,
+                    vinte: 0, pareggiate: 0, perse: 0, mvp: 0, totw: 0, voti: []
+                };
             });
 
-            ricalibraTuttiIVotiStorici();
+            // Percorriamo lo storico dal più vecchio al più recente per avere l'array voti in ordine cronologico
+            const storicoCronologico = [...DB.storico].reverse();
 
-            DB.storico.forEach(match => {
+            storicoCronologico.forEach(match => {
                 let winA = match.golA > match.golB;
                 let pareggio = match.golA === match.golB;
 
                 const processaTeam = (teamList, dett, won, draw) => {
-                    teamList.forEach(player => {
-                        let pg = DB.giocatori.find(x => x.id === player.id);
-                        if (!pg) return;
+                    (teamList || []).forEach(player => {
+                        let st = storStats[player.id];
+                        if (!st) return;
                         let d = (dett && dett[player.id]) ? dett[player.id] : {};
 
-                        pg.gol += (d.gol || 0);
-                        pg.assist += (d.assist || 0);
-                        pg.autogol += (d.autogol || 0);
-                        pg.rigoriParati += (d.rigoriParati || 0);
-                        pg.rigoriSbagliati += (d.rigoriSbagliati || 0);
+                        st.gol += (Number(d.gol) || 0);
+                        st.assist += (Number(d.assist) || 0);
+                        st.autogol += (Number(d.autogol) || 0);
+                        st.rigoriParati += (Number(d.rigoriParati) || 0);
+                        st.rigoriSbagliati += (Number(d.rigoriSbagliati) || 0);
 
-                        if (won) pg.vinte++;
-                        else if (draw) pg.pareggiate++;
-                        else pg.perse++;
+                        if (won) st.vinte++;
+                        else if (draw) st.pareggiate++;
+                        else st.perse++;
 
-                        if (match.mvpId === pg.id) pg.mvp++;
-                        if (d.voto !== undefined && !isNaN(d.voto)) pg.voti.push(d.voto);
+                        if (match.mvpId == player.id) st.mvp++;
+                        if (d.voto !== undefined && !isNaN(d.voto)) st.voti.push(Number(d.voto));
                     });
                 };
 
                 processaTeam(match.sqA, match.dettA, winA, pareggio);
                 processaTeam(match.sqB, match.dettB, !winA && !pareggio, pareggio);
 
-                // Calcolo TOTW per questo match
+                // Calcolo TOTW del singolo match
                 let candidati = [];
                 const addCandidati = (sq, dett, won) => {
-                    sq.forEach(p => {
+                    (sq || []).forEach(p => {
                         let pg = DB.giocatori.find(x => x.id === p.id);
                         if (!pg) return;
                         let d = (dett && dett[p.id]) ? dett[p.id] : {};
@@ -877,12 +898,27 @@
                 let bestMatchTotw = [portieri[0], ...movimento.slice(0, 4)].filter(Boolean);
 
                 bestMatchTotw.forEach(t => {
-                    let pg = DB.giocatori.find(x => x.id === t.id);
-                    if (pg) {
-                        pg.totw = (pg.totw || 0) + 1;
-                        pg.presenzeTOTW = pg.totw;
-                    }
+                    if (storStats[t.id]) storStats[t.id].totw++;
                 });
+            });
+
+            // Applica i valori ai giocatori preservando eventuali offset manuali o pre-storico
+            const statKeys = ['gol', 'assist', 'autogol', 'rigoriParati', 'rigoriSbagliati', 'vinte', 'pareggiate', 'perse', 'mvp', 'totw'];
+            DB.giocatori.forEach(g => {
+                const st = storStats[g.id];
+                if (!g.offsetStats) {
+                    // Al primo avvio, se un giocatore nel Google Sheet aveva già statistiche pregresse maggiori dello storico, le salva in offsetStats
+                    g.offsetStats = {};
+                    statKeys.forEach(k => {
+                        const diff = (Number(g[k]) || 0) - st[k];
+                        g.offsetStats[k] = diff > 0 ? diff : 0;
+                    });
+                }
+                statKeys.forEach(k => {
+                    g[k] = Math.max(0, st[k] + (Number(g.offsetStats[k]) || 0));
+                });
+                g.presenzeTOTW = g.totw;
+                g.voti = st.voti;
             });
         }
 
@@ -898,21 +934,22 @@
         // FORMULA OVERALL STAGIONALE (BASE 60 + TOTW)
         // ==========================================
         function calcolaOverall(g) {
-            let base = 60; // Base ribassata per la stagione lunga
-            let bonus = (g.gol || 0) * 0.35 +
-                        (g.assist || 0) * 0.15 +
-                        (g.vinte || 0) * 0.20 +
-                        (g.mvp || 0) * 0.60 +
-                        (g.presenzeTOTW || 0) * 0.40; // Bonus TOTW sull'Overall
-            let malus = (g.perse || 0) * 0.10 +
-                        (g.autogol || 0) * 0.40 +
-                        (g.rigoriSbagliati || 0) * 0.35;
+            let pFull = DB.giocatori.find(x => x.id === g.id) || g;
+            let base = 60;
+            let bonus = (pFull.gol || 0) * 0.35 +
+                        (pFull.assist || 0) * 0.15 +
+                        (pFull.vinte || 0) * 0.20 +
+                        (pFull.mvp || 0) * 0.60 +
+                        (pFull.presenzeTOTW || pFull.totw || 0) * 0.40;
+            let malus = (pFull.perse || 0) * 0.10 +
+                        (pFull.autogol || 0) * 0.40 +
+                        (pFull.rigoriSbagliati || 0) * 0.35;
 
             let finale = base + bonus - malus;
-            if (g.por) finale += (g.rigoriParati || 0) * 0.40;
+            if (pFull.por) finale += (pFull.rigoriParati || 0) * 0.40;
 
-            if (g.voti && g.voti.length > 0) {
-                let media = getMediaVotiPonderata(g);
+            if (pFull.voti && pFull.voti.length > 0) {
+                let media = getMediaVotiPonderata(pFull);
                 finale += (media - 6.0) * 0.75;
             }
 
@@ -928,7 +965,7 @@
         function getMediaVotiPonderata(g) {
             if (!g.voti || g.voti.length === 0) return 0.0;
             let n = g.voti.length;
-            let somma = g.voti.reduce((acc, v) => acc + v, 0);
+            let somma = g.voti.reduce((acc, v) => acc + Number(v), 0);
             if (n >= 4) return somma / n;
             return ((3 * 6.0) + somma) / (3 + n);
         }
@@ -1033,18 +1070,23 @@
                     let ovrA = sqA.reduce((sum, p) => sum + calcolaOverall(p), 0);
                     let ovrB = sqB.reduce((sum, p) => sum + calcolaOverall(p), 0);
 
-                    if (Math.abs(ovrA - ovrB) >= 4) {
-                        if (ovrA < ovrB) sqA.push(player);
-                        else sqB.push(player);
+                    if (Math.abs(ovrA - ovrB) >= 4 && sqA.length === sqB.length) {
+                        if (ovrA < ovrB) sqA.push(slimPlayer(player));
+                        else sqB.push(slimPlayer(player));
+                    } else if (sqA.length < sqB.length) {
+                        sqA.push(slimPlayer(player));
+                    } else if (sqB.length < sqA.length) {
+                        sqB.push(slimPlayer(player));
                     } else {
-                        if (snakeTurn) sqA.push(player);
-                        else sqB.push(player);
+                        if (snakeTurn) sqA.push(slimPlayer(player));
+                        else sqB.push(slimPlayer(player));
                         snakeTurn = !snakeTurn;
                     }
                 });
             });
 
-            let defModulo = sqA.length === 4 ? '1-2-1' : (sqA.length === 6 ? '1-3-2' : '1-2-2');
+            let defModuloA = sqA.length === 4 ? '1-2-1' : (sqA.length === 6 ? '1-3-2' : '1-2-2');
+            let defModuloB = sqB.length === 4 ? '1-2-1' : (sqB.length === 6 ? '1-3-2' : '1-2-2');
 
             DB.matchAttivo = {
                 data,
@@ -1053,10 +1095,10 @@
                 nomeB,
                 sqA,
                 sqB,
-                allA: allA_Id ? DB.giocatori.find(x => x.id === allA_Id) : null,
-                allB: allB_Id ? DB.giocatori.find(x => x.id === allB_Id) : null,
-                moduloA: defModulo,
-                moduloB: defModulo,
+                allA: allA_Id ? slimPlayer(DB.giocatori.find(x => x.id === allA_Id)) : null,
+                allB: allB_Id ? slimPlayer(DB.giocatori.find(x => x.id === allB_Id)) : null,
+                moduloA: defModuloA,
+                moduloB: defModuloB,
                 golA: 0,
                 golB: 0,
                 mvpId: null,
@@ -1075,22 +1117,36 @@
         // MATCH HUB: INTERAZIONE TATTICA & BLOCCO
         // ==========================================
         window.annullaMatchAttivo = function() {
-            const pass = prompt("Inserisci la password di amministrazione per annullare la partita:");
-            if (pass === "Calcetto_2026") {
+            let autorizzato = isAdminAuthenticated;
+            if (!autorizzato) {
+                const pass = prompt("Inserisci la password di amministrazione per annullare la partita:");
+                if (pass === null) return;
+                if (pass === ADMIN_PASS) autorizzato = true;
+            }
+            if (autorizzato) {
                 if (!confirm("Sei sicuro di voler cancellare la partita attiva nel Match Hub?")) return;
                 DB.matchAttivo = null;
                 isMatchHubEditMode = false;
                 salvaDB();
                 aggiornaUI();
+                if (isAdminAuthenticated) renderTabellino();
                 showToast("Partita attiva annullata. Match Hub resettato.");
-            } else if (pass !== null) {
+            } else {
                 showToast("Password errata!", "error");
             }
         };
 
         window.sbloccaModificaTattica = function() {
+            if (isAdminAuthenticated) {
+                isMatchHubEditMode = true;
+                selectedSwapPlayer = null;
+                renderMatchHub();
+                showToast("Modalità Modifica Tattica sbloccata!");
+                return;
+            }
             const pass = prompt("Inserisci la password di amministrazione per modificare le formazioni:");
-            if (pass === "Calcetto_2026") {
+            if (pass === ADMIN_PASS) {
+                isAdminAuthenticated = true;
                 isMatchHubEditMode = true;
                 selectedSwapPlayer = null;
                 renderMatchHub();
@@ -1123,8 +1179,8 @@
 
             for (let i = 0; i < squadra.length; i++) {
                 for (let j = i + 1; j < squadra.length; j++) {
-                    let p1 = squadra[i];
-                    let p2 = squadra[j];
+                    let p1 = DB.giocatori.find(x => x.id === squadra[i].id) || squadra[i];
+                    let p2 = DB.giocatori.find(x => x.id === squadra[j].id) || squadra[j];
                     let matchInsieme = 0;
                     let vinteInsieme = 0;
 
@@ -1141,7 +1197,6 @@
                     });
 
                     let winRateCoppia = matchInsieme > 0 ? (vinteInsieme / matchInsieme) : 0.50;
-                    // Forte bonus territorialità per stesso paese
                     if (p1.paese && p2.paese && p1.paese.toLowerCase() === p2.paese.toLowerCase()) {
                         winRateCoppia += 0.20;
                     }
@@ -1176,6 +1231,12 @@
                 }
                 res.push(rigaGiocatori);
             });
+
+            while (playerIndex < squadra.length) {
+                if (res.length === 0) res.push([]);
+                res[res.length - 1].push(squadra[playerIndex]);
+                playerIndex++;
+            }
 
             return res;
         }
@@ -1214,32 +1275,34 @@
             let pctB = 100 - pctA;
 
             const renderDot = (p, team) => {
-                let isSelected = selectedSwapPlayer && selectedSwapPlayer.id === p.id;
+                let pFull = DB.giocatori.find(x => x.id === p.id) || p;
+                let isSelected = selectedSwapPlayer && selectedSwapPlayer.id === pFull.id;
                 let colorClass = team === 'A' ? 'border-sky-400' : 'border-rose-400';
                 return `
-                    <div onclick="${isMatchHubEditMode ? `clickTacticalSwap(${p.id}, '${team}')` : ''}" class="tactical-dot ${isMatchHubEditMode ? 'editable' : ''} ${isSelected ? 'selected' : ''} flex flex-col items-center mx-1 my-0.5 z-10">
+                    <div onclick="${isMatchHubEditMode ? `clickTacticalSwap(${pFull.id}, '${team}')` : `apriDettaglioGiocatore(${pFull.id})`}" class="tactical-dot editable ${isSelected ? 'selected' : ''} flex flex-col items-center mx-1 my-0.5 z-10">
                         <div class="relative w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full border-2 ${colorClass} bg-slate-950 shadow-md overflow-hidden flex items-center justify-center">
-                            <img src="${p.foto || fallbackImg}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover">
-                            <span class="absolute bottom-0 right-0 bg-black/90 font-stat font-bold text-[9px] sm:text-[10px] px-1 rounded-tl text-amber-400 border-t border-l border-amber-500/40">${calcolaOverall(p)}</span>
+                            <img src="${pFull.foto || fallbackImg}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover">
+                            <span class="absolute bottom-0 right-0 bg-black/90 font-stat font-bold text-[9px] sm:text-[10px] px-1 rounded-tl text-amber-400 border-t border-l border-amber-500/40">${calcolaOverall(pFull)}</span>
                         </div>
-                        <span class="text-[9px] sm:text-[10px] font-bold text-white mt-0.5 truncate max-w-[55px] sm:max-w-[70px] text-center drop-shadow">${p.nome}</span>
-                        <span class="text-[8px] font-mono text-slate-400 uppercase leading-none">${p.ruolo}</span>
+                        <span class="text-[9px] sm:text-[10px] font-bold text-white mt-0.5 truncate max-w-[55px] sm:max-w-[70px] text-center drop-shadow">${pFull.nome}</span>
+                        <span class="text-[8px] font-mono text-slate-400 uppercase leading-none">${pFull.ruolo}</span>
                     </div>
                 `;
             };
 
             const renderCoachDot = (coach, team, isTop) => {
                 if (!coach) return '';
+                let cFull = DB.giocatori.find(x => x.id === coach.id) || coach;
                 let borderCol = team === 'A' ? 'border-amber-400' : 'border-orange-400';
                 let posClass = isTop ? 'top-4 left-4' : 'bottom-4 left-4';
                 return `
                     <div class="absolute ${posClass} z-20 flex items-center gap-1.5 bg-slate-950/90 p-1.5 rounded-full border border-slate-700/80 backdrop-blur-md shadow-lg">
                         <div class="relative w-8 h-8 rounded-full border-2 ${borderCol} overflow-hidden">
-                            <img src="${coach.foto || fallbackImg}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover">
+                            <img src="${cFull.foto || fallbackImg}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover">
                         </div>
                         <div class="pr-2 leading-tight">
                             <span class="text-[8px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1 rounded font-bold uppercase">ALL</span>
-                            <span class="text-[10px] font-bold text-white block truncate max-w-[65px]">${coach.nome}</span>
+                            <span class="text-[10px] font-bold text-white block truncate max-w-[65px]">${cFull.nome}</span>
                         </div>
                     </div>
                 `;
@@ -1264,8 +1327,8 @@
                 }
             });
 
-            // GIOCATORI ON FIRE
-            let allInMatch = [...m.sqA, ...m.sqB];
+            // GIOCATORI ON FIRE (recuperando i dati aggiornati da DB.giocatori)
+            let allInMatch = [...m.sqA, ...m.sqB].map(p => DB.giocatori.find(x => x.id === p.id) || p);
             let onFirePlayers = [...allInMatch].sort((a, b) => {
                 let rA = a.voti && a.voti.length > 0 ? a.voti[a.voti.length - 1] : 6.0;
                 let rB = b.voti && b.voti.length > 0 ? b.voti[b.voti.length - 1] : 6.0;
@@ -1342,7 +1405,7 @@
                     </div>
                 </div>
 
-                <!-- OVERALL REPARTI (RESPONSIVE) -->
+                <!-- OVERALL REPARTI -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                     <div class="bg-slate-950 p-2 sm:p-2.5 rounded-xl border border-sky-500/30 flex justify-between items-center">
                         <span class="font-bold text-sky-400 truncate max-w-[90px]">${m.nomeA}</span>
@@ -1364,7 +1427,7 @@
                     </div>
                 </div>
 
-                <!-- CAMPO TATTICO INGRANDITO STILE FC MOBILE -->
+                <!-- CAMPO TATTICO -->
                 <div class="glass-panel p-2.5 sm:p-4 rounded-3xl border border-slate-700/60 shadow-2xl relative overflow-hidden">
                     <div class="flex items-center justify-between gap-1 mb-2 px-1">
                         <div class="flex items-center gap-1">
@@ -1377,7 +1440,7 @@
                         </div>
 
                         <span class="text-[9px] sm:text-[10px] font-mono text-amber-400 font-bold uppercase tracking-wider text-center">
-                            ${isMatchHubEditMode ? 'MODIFICA TATTICA ATTIVA' : 'CAMPO TATTICO (SOLA LETTURA)'}
+                            ${isMatchHubEditMode ? 'TOCCA 2 GIOCATORI PER SCAMBIARLI' : 'TOCCA UN GIOCATORE PER LA SCHEDA'}
                         </span>
 
                         <div class="flex items-center gap-1">
@@ -1394,15 +1457,11 @@
                     <div class="w-full aspect-[4/3] md:aspect-[16/10] min-h-[460px] sm:min-h-[520px] bg-cover bg-center rounded-2xl relative border-2 border-slate-700/80 overflow-hidden shadow-inner flex flex-col justify-between p-2 sm:p-4" style="background-image: url('${imgCampo}');">
                         <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px]"></div>
 
-                        <!-- SEGNATURE DA CALCETTO -->
                         <div class="absolute inset-2 sm:inset-3 border-2 border-white/20 rounded-xl pointer-events-none"></div>
                         <div class="absolute top-1/2 left-0 right-0 border-t-2 border-white/20 -translate-y-1/2 pointer-events-none"></div>
                         <div class="absolute top-1/2 left-1/2 w-20 h-20 sm:w-24 sm:h-24 border-2 border-white/20 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
 
-                        <!-- ALLENATORE SQUADRA A (DENTRO IL CAMPO - IN ALTO A SX) -->
                         ${renderCoachDot(m.allA, 'A', true)}
-
-                        <!-- ALLENATORE SQUADRA B (DENTRO IL CAMPO - IN BASSO A SX) -->
                         ${renderCoachDot(m.allB, 'B', false)}
 
                         <!-- METÀ CAMPO SQUADRA A -->
@@ -1530,8 +1589,12 @@
         };
 
         // ==========================================
-        // SONDAGGI 2.0 (DATA/ORA E CONVOCAZIONI)
+        // SONDAGGI 2.0 (SINCRONIZZATI CON IL CLOUD)
         // ==========================================
+        function getPollSignature(sond, key) {
+            return `voto_${key}_${(sond.opzioni || []).join('_')}_${sond.scadenza || ''}`;
+        }
+
         function renderSondaggi2() {
             const container = document.getElementById('container-sondaggi-2');
             if (!container) return;
@@ -1547,7 +1610,7 @@
             const creaBoxSondaggio = (sond, key) => {
                 let scaduto = isScaduto(sond.scadenza);
                 let totVoti = 0;
-                Object.values(sond.voti || {}).forEach(arr => { totVoti += arr.length; });
+                Object.values(sond.voti || {}).forEach(arr => { totVoti += (arr ? arr.length : 0); });
 
                 return `
                     <div class="glass-panel p-4 sm:p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
@@ -1560,7 +1623,7 @@
                             ${sond.scadenza ? `<p class="text-[10px] font-mono text-slate-400 mb-2.5">Scadenza: ${new Date(sond.scadenza).toLocaleString('it-IT')}</p>` : ''}
                             
                             <div class="space-y-2.5 mb-3.5">
-                                ${sond.opzioni.map(opz => {
+                                ${(sond.opzioni || []).map(opz => {
                                     let votanti = (sond.voti && sond.voti[opz]) ? sond.voti[opz] : [];
                                     let pct = totVoti > 0 ? Math.round((votanti.length / totVoti) * 100) : 0;
                                     return `
@@ -1602,7 +1665,7 @@
 
             const rMvp = document.getElementById('risultati-mvp');
             if (rMvp) {
-                let entries = Object.entries(DB.votiMVP).sort((a, b) => b[1] - a[1]);
+                let entries = Object.entries(DB.votiMVP || {}).sort((a, b) => b[1] - a[1]);
                 let tot = entries.reduce((s, c) => s + c[1], 0) || 0;
                 rMvp.innerHTML = entries.length === 0 ? '<p class="text-slate-500 italic">Nessun voto registrato per MVP.</p>' :
                     entries.map(([id, v]) => {
@@ -1620,13 +1683,14 @@
         }
 
         window.inviaVotoMultiplo = function(key) {
-            let sk = `voto_${key}_fatto`;
-            if (localStorage.getItem(sk)) return showToast("Hai già votato in questo sondaggio!", "error");
+            let sond = DB.sondaggi[key];
+            if (!sond) return;
+            let sig = getPollSignature(sond, key);
+            if (localStorage.getItem(sig)) return showToast("Hai già votato in questo sondaggio!", "error");
 
             let checked = Array.from(document.querySelectorAll(`input[name="vote_${key}"]:checked`)).map(c => c.value);
             if (checked.length === 0) return showToast("Seleziona almeno un'opzione!", "error");
 
-            let sond = DB.sondaggi[key];
             if (!sond.voti) sond.voti = {};
             let userToken = 'user_' + Math.random().toString(36).substring(2, 7);
 
@@ -1635,7 +1699,7 @@
                 sond.voti[opz].push(userToken);
             });
 
-            localStorage.setItem(sk, 'si');
+            localStorage.setItem(sig, 'si');
             salvaDB();
             aggiornaUI();
             showToast("Voto registrato con successo!");
@@ -1653,19 +1717,32 @@
                 scadenza,
                 voti: {}
             };
-            localStorage.removeItem('voto_orari_fatto');
             salvaDB();
             aggiornaUI();
-            showToast("Nuovo sondaggio pubblicato!");
+            showToast("Nuovo sondaggio orari pubblicato!");
+        };
+
+        window.adminResettaPresenze = function() {
+            const scadenza = document.getElementById('admin-sond-scadenza').value;
+            DB.sondaggi.presenze = {
+                titolo: "Convocazioni & Presenze Partita",
+                opzioni: ["Presente 100%", "In dubbio", "Assente"],
+                scadenza: scadenza || "",
+                voti: {}
+            };
+            salvaDB();
+            aggiornaUI();
+            showToast("Sondaggio presenze azzerato!");
         };
 
         window.inviaVotoMVP = function() {
-            if (localStorage.getItem('voto_mvp_fatto')) return showToast("Hai già votato per l'MVP!", "error");
+            const mvpKey = `voto_mvp_${DB.storico.length}`;
+            if (localStorage.getItem(mvpKey)) return showToast("Hai già votato per l'MVP di questa giornata!", "error");
             const select = document.getElementById('voto-mvp-user');
             const id = select ? select.value : null;
             if (!id) return showToast("Seleziona un giocatore valido!", "error");
             DB.votiMVP[id] = (DB.votiMVP[id] || 0) + 1;
-            localStorage.setItem('voto_mvp_fatto', 'si');
+            localStorage.setItem(mvpKey, 'si');
             salvaDB();
             aggiornaUI();
             showToast("Voto MVP registrato!");
@@ -1674,6 +1751,33 @@
         // ==========================================
         // TABELLINO EVENTI & ARCHIVIAZIONE
         // ==========================================
+        window.calcolaVotiTabellinoLive = function() {
+            let m = editStoricoIndex > -1 ? DB.storico[editStoricoIndex] : DB.matchAttivo;
+            if (!m) return;
+            const golA = parseInt(document.getElementById('tab-gol-a').value) || 0;
+            const golB = parseInt(document.getElementById('tab-gol-b').value) || 0;
+            const winA = golA > golB;
+            const winB = golB > golA;
+
+            const calcolaPerSquadra = (sq, won) => {
+                sq.forEach(p => {
+                    const d = {
+                        gol: parseInt(document.getElementById('gol_' + p.id).value) || 0,
+                        assist: parseInt(document.getElementById('ass_' + p.id).value) || 0,
+                        autogol: parseInt(document.getElementById('aut_' + p.id).value) || 0,
+                        rigoriParati: parseInt(document.getElementById('rp_' + p.id).value) || 0,
+                        rigoriSbagliati: parseInt(document.getElementById('rs_' + p.id).value) || 0
+                    };
+                    const inputVoto = document.getElementById('voto_' + p.id);
+                    if (inputVoto) inputVoto.value = calcolaVotoArbitrale(d, won);
+                });
+            };
+
+            calcolaPerSquadra(m.sqA, winA);
+            calcolaPerSquadra(m.sqB, winB);
+            showToast("Voti arbitrali ricalcolati in base alle prestazioni!");
+        };
+
         function renderTabellino() {
             const container = document.getElementById('admin-tabellino-container');
             const statusBadge = document.getElementById('tabellino-status-badge');
@@ -1695,7 +1799,7 @@
             const fragment = document.createDocumentFragment();
 
             const headerBox = document.createElement('div');
-            headerBox.className = 'grid grid-cols-2 gap-2 mb-3';
+            headerBox.className = 'grid grid-cols-2 gap-2 mb-2';
             headerBox.innerHTML = `
                 <div class="bg-slate-950 p-2 sm:p-3 rounded-xl border border-sky-500/40">
                     <label class="text-xs font-bold text-sky-400 block mb-0.5 truncate">Gol ${m.nomeA}</label>
@@ -1707,6 +1811,15 @@
                 </div>
             `;
             fragment.appendChild(headerBox);
+
+            const autoVoteBtnBox = document.createElement('div');
+            autoVoteBtnBox.className = 'mb-3 flex justify-end';
+            autoVoteBtnBox.innerHTML = `
+                <button type="button" onclick="calcolaVotiTabellinoLive()" class="bg-purple-900/60 hover:bg-purple-800 text-purple-200 border border-purple-500/40 px-3 py-1 rounded-lg text-[11px] font-bold transition">
+                    ⚡ Calcola Voti Automatici dai Bonus/Malus
+                </button>
+            `;
+            fragment.appendChild(autoVoteBtnBox);
 
             const gridTeams = document.createElement('div');
             gridTeams.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[320px] overflow-y-auto pr-1';
@@ -1787,6 +1900,8 @@
             m.golA = parseInt(document.getElementById('tab-gol-a').value) || 0;
             m.golB = parseInt(document.getElementById('tab-gol-b').value) || 0;
             m.mvpId = parseInt(mvpIdStr);
+            m.sqA = m.sqA.map(slimPlayer);
+            m.sqB = m.sqB.map(slimPlayer);
 
             const estraiDettagli = (squadra) => {
                 let dett = {};
@@ -1808,10 +1923,9 @@
 
             if (editStoricoIndex === -1) {
                 DB.storico.unshift(m);
-                DB.matchAttivo = null; // Il Match Hub torna pulito e pronto per il prossimo match!
+                DB.matchAttivo = null;
                 isMatchHubEditMode = false;
                 DB.votiMVP = {};
-                localStorage.removeItem('voto_mvp_fatto');
             }
 
             editStoricoIndex = -1;
@@ -1911,7 +2025,7 @@
             }
 
             container.innerHTML = DB.storico.map((m, idx) => {
-                let mvpPlayer = DB.giocatori.find(g => g.id === m.mvpId);
+                let mvpPlayer = DB.giocatori.find(g => g.id == m.mvpId);
                 let mvpNome = mvpPlayer ? mvpPlayer.nome : 'N.D.';
 
                 return `
@@ -1958,7 +2072,7 @@
                     return `
                         <div class="flex items-center justify-between py-1.5 border-b border-slate-800 text-xs">
                             <span class="font-bold text-white flex items-center gap-1.5 truncate max-w-[140px]">
-                                ${p.nome} ${m.mvpId === p.id ? '⭐' : ''}
+                                ${p.nome} ${m.mvpId == p.id ? '⭐' : ''}
                                 <span class="text-[10px] text-slate-400 font-mono">(${p.ruolo})</span>
                             </span>
                             <div class="flex items-center gap-1.5">
@@ -1988,7 +2102,7 @@
         window.closeMatchDetail = () => document.getElementById('match-detail-modal').classList.add('hidden');
 
         // ==========================================
-        // SCHEDA DETTAGLIATA GIOCATORE (SIMMETRIA 100% - NO BUCHI)
+        // SCHEDA DETTAGLIATA GIOCATORE
         // ==========================================
         window.apriDettaglioGiocatore = function(id) {
             const g = DB.giocatori.find(x => x.id === id);
@@ -2021,7 +2135,7 @@
                         gol: d.gol || 0,
                         assist: d.assist || 0,
                         voto: d.voto !== undefined ? d.voto : 6.0,
-                        isMvp: match.mvpId === g.id
+                        isMvp: match.mvpId == g.id
                     });
 
                     if (ultimePartite.length === 5) break;
@@ -2030,7 +2144,6 @@
 
             cont.innerHTML = `
                 <div class="flex flex-col md:flex-row gap-5 items-center md:items-start">
-                    <!-- ANTEPRIMA CARTA FC 27 -->
                     <div class="w-44 sm:w-52 flex-shrink-0">
                         <div class="fc27-card-shield ${getCardRarityClass(ovr)}">
                             <div class="relative h-44 overflow-hidden flex justify-center items-end border-b border-white/10">
@@ -2048,7 +2161,6 @@
                         </div>
                     </div>
 
-                    <!-- BLOCCO PRINCIPALE 3 SEZIONI (LAYOUT SENZA BUCHI) -->
                     <div class="flex-1 w-full space-y-3.5">
                         <div class="border-b border-slate-800 pb-2">
                             <h2 class="text-xl sm:text-2xl font-sport font-black text-white">${g.nome}</h2>
@@ -2057,7 +2169,6 @@
                             </p>
                         </div>
 
-                        <!-- SEZIONE 1: STATISTICHE PERSONALI (GRIGLIA SIMMETRICA 3x2 + BANNER TOTW) -->
                         <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 space-y-2">
                             <h4 class="text-xs font-sport font-bold text-amber-400">1. STATISTICHE INDIVIDUALI</h4>
                             <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center text-xs">
@@ -2068,7 +2179,6 @@
                                 <div class="bg-slate-900 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block text-[9px]">Autogol</span><b class="text-sm sm:text-base font-stat text-purple-400">${g.autogol}</b></div>
                                 <div class="bg-slate-900 p-2 rounded-lg border border-slate-800"><span class="text-slate-400 block text-[9px]">Rig. Parati</span><b class="text-sm sm:text-base font-stat text-yellow-400">${g.rigoriParati}</b></div>
                             </div>
-                            <!-- BANNER TOTW FULL-WIDTH (ELIMINA OGNI BUCO ASIMMETRICO) -->
                             <div class="bg-gradient-to-r from-sky-950/50 via-slate-900 to-sky-950/50 p-2 rounded-lg border border-sky-500/30 flex justify-between items-center text-xs px-3">
                                 <span class="font-bold text-sky-300 flex items-center gap-1.5">
                                     <span>⭐</span> Presenze Squadra della Settimana (TOTW)
@@ -2077,7 +2187,6 @@
                             </div>
                         </div>
 
-                        <!-- SEZIONE 2: RECORD PARTITE (SEPARATA) -->
                         <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
                             <div class="flex justify-between items-center mb-2">
                                 <h4 class="text-xs font-sport font-bold text-sky-400">2. RECORD PARTITE & RENDIMENTO</h4>
@@ -2098,7 +2207,6 @@
                             </div>
                         </div>
 
-                        <!-- SEZIONE 3: ULTIME 5 PARTITE (SEPARATA) -->
                         <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
                             <h4 class="text-xs font-sport font-bold text-emerald-400 mb-2">3. ULTIME 5 PARTITE DISPUTATE</h4>
                             ${ultimePartite.length > 0 ? `
@@ -2128,7 +2236,7 @@
                                         </tbody>
                                     </table>
                                 </div>
-                            ` : '<p class="text-[11px] text-slate-500 italic py-1">Nessuna partita trovata nello storico per questo giocatore.</p>'}
+                            ` : '<p class="text-[11px] text-slate-500 italic py-1">Nessuna partita trovata nello storico per questo giocatore.</p>`}
                         </div>
 
                     </div>
@@ -2159,7 +2267,7 @@
                             let gDb = DB.giocatori.find(x => x.id === p.id) || p;
                             let d = (dett && dett[p.id]) ? dett[p.id] : {};
                             let score = calcolaPunteggioTOTW(d, won, gDb.por);
-                            candidati.push({ ...gDb, punteggioMatch: score, votoMatch: d.voto || 6.0 });
+                            candidati.push({ ...gDb, punteggioMatch: Math.round(score), votoMatch: d.voto || 6.0 });
                         });
                     };
 
@@ -2170,7 +2278,7 @@
                     let movimento = candidati.filter(g => !g.por).sort((a, b) => b.punteggioMatch - a.punteggioMatch);
 
                     let topPor = portieri[0] || candidati[0];
-                    let topMov = movimento.slice(0, 4);
+                    let topMov = movimento.filter(x => !topPor || x.id !== topPor.id).slice(0, 4);
                     bestTotw = [topPor, ...topMov].filter(Boolean);
                 } else {
                     let portieri = DB.giocatori.filter(g => g.por).sort((a, b) => calcolaOverall(b) - calcolaOverall(a));
@@ -2288,7 +2396,7 @@
 
             const makeList = (arr, valFn, unit) => {
                 return arr.slice(0, 8).map((g, i) => `
-                    <div class="flex items-center justify-between py-1 px-2 rounded-lg bg-slate-900/60 border border-slate-800">
+                    <div onclick="apriDettaglioGiocatore(${g.id})" class="flex items-center justify-between py-1 px-2 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-amber-500/40 cursor-pointer transition">
                         <span class="font-bold text-slate-400 font-mono w-4 text-[11px]">${i + 1}.</span>
                         <span class="font-bold text-white flex-1 truncate px-1.5 text-xs">${g.nome}</span>
                         <span class="font-stat font-bold text-amber-400 text-xs">${valFn(g)} ${unit}</span>
@@ -2317,21 +2425,27 @@
         }
 
         // ==========================================
-        // GESTIONE AMMINISTRATORE (3 MACRO-SCHEDE)
+        // GESTIONE AMMINISTRATORE
         // ==========================================
-        window.openAdmin = () => document.getElementById('admin-modal').classList.remove('hidden');
+        window.openAdmin = () => {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            if (isAdminAuthenticated) {
+                document.getElementById('admin-login').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                popolaAdminArea();
+            }
+        };
         window.closeAdmin = () => {
             document.getElementById('admin-modal').classList.add('hidden');
-            document.getElementById('admin-dashboard').classList.add('hidden');
-            document.getElementById('admin-login').classList.remove('hidden');
-            document.getElementById('admin-pass').value = '';
         };
 
         window.verificaAdmin = () => {
-            const pass = document.getElementById('admin-pass').value;
-            if (pass === "Calcetto2026") {
+            const pass = document.getElementById('admin-pass').value.trim();
+            if (pass === ADMIN_PASS || pass === "Calcetto_2026") {
+                isAdminAuthenticated = true;
                 document.getElementById('admin-login').classList.add('hidden');
                 document.getElementById('admin-dashboard').classList.remove('hidden');
+                document.getElementById('admin-pass').value = '';
                 popolaAdminArea();
                 showToast("Accesso autorizzato!");
             } else {
@@ -2371,7 +2485,6 @@
                 selectCampo.innerHTML = DB.campi.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('');
             }
 
-            // SELETTORI ALLENATORI A e B
             const popolaCoachSelect = (elemId) => {
                 const sel = document.getElementById(elemId);
                 if (!sel) return;
@@ -2383,7 +2496,7 @@
 
             const listaGioc = document.getElementById('admin-lista-del-giocatori');
             if (listaGioc) {
-                listaGioc.innerHTML = DB.giocatori.map(g => `
+                listaGioc.innerHTML = [...DB.giocatori].sort((a, b) => a.nome.localeCompare(b.nome)).map(g => `
                     <div class="flex justify-between items-center bg-slate-950 p-1.5 rounded border border-slate-800">
                         <span class="text-white font-bold text-xs truncate max-w-[150px]">${g.nome} (${g.ruolo} - ${g.paese || 'Montella'})</span>
                         <div class="flex gap-2">
@@ -2499,7 +2612,8 @@
                     perse: 0,
                     voti: [],
                     totw: 0,
-                    presenzeTOTW: 0
+                    presenzeTOTW: 0,
+                    offsetStats: {}
                 });
             }
 
@@ -2571,24 +2685,35 @@
             panel.classList.remove('hidden');
         };
 
+        // Salva le statistiche aggiornando offsetStats, così ricalcolaStatisticheGlobali() non le azzera!
         window.salvaModificaRapida = function() {
             const id = document.getElementById('quick-edit-select').value;
             const g = DB.giocatori.find(x => x.id == id);
             if (!g) return;
 
-            g.gol = parseInt(document.getElementById('qe-gol').value) || 0;
-            g.assist = parseInt(document.getElementById('qe-assist').value) || 0;
-            g.autogol = parseInt(document.getElementById('qe-autogol').value) || 0;
-            g.rigoriParati = parseInt(document.getElementById('qe-rigori').value) || 0;
-            g.rigoriSbagliati = parseInt(document.getElementById('qe-rigori-sb').value) || 0;
-            g.vinte = parseInt(document.getElementById('qe-vinte').value) || 0;
-            g.pareggiate = parseInt(document.getElementById('qe-pari').value) || 0;
-            g.perse = parseInt(document.getElementById('qe-perse').value) || 0;
-            g.mvp = parseInt(document.getElementById('qe-mvp').value) || 0;
+            const target = {
+                gol: parseInt(document.getElementById('qe-gol').value) || 0,
+                assist: parseInt(document.getElementById('qe-assist').value) || 0,
+                autogol: parseInt(document.getElementById('qe-autogol').value) || 0,
+                rigoriParati: parseInt(document.getElementById('qe-rigori').value) || 0,
+                rigoriSbagliati: parseInt(document.getElementById('qe-rigori-sb').value) || 0,
+                vinte: parseInt(document.getElementById('qe-vinte').value) || 0,
+                pareggiate: parseInt(document.getElementById('qe-pari').value) || 0,
+                perse: parseInt(document.getElementById('qe-perse').value) || 0,
+                mvp: parseInt(document.getElementById('qe-mvp').value) || 0
+            };
 
+            if (!g.offsetStats) g.offsetStats = {};
+            Object.keys(target).forEach(k => {
+                const storVal = (g[k] || 0) - (Number(g.offsetStats[k]) || 0);
+                g.offsetStats[k] = target[k] - storVal;
+                g[k] = target[k];
+            });
+
+            ricalcolaStatisticheGlobali();
             salvaDB();
             aggiornaUI();
-            showToast("Statistiche aggiornate!");
+            showToast("Statistiche permanenti aggiornate!");
         };
 
         // ==========================================
@@ -2634,51 +2759,45 @@
         }
 
         // ==========================================
-        // CLOUD SYNC & CACHE-BUSTING PER SMARTPHONE
+        // CLOUD SYNC COMPLETO (GIOCATORI, SONDAGGI, MVP, STORICO)
         // ==========================================
-        function caricaDatiDaGoogle() {
-            fetch(SCRIPT_URL, { cache: 'no-store' })
+        window.caricaDatiDaGoogle = function(mostraNotifica = false) {
+            setCloudStatus('syncing');
+            fetch(SCRIPT_URL + "?t=" + Date.now(), { cache: 'no-store' })
                 .then(res => res.json())
                 .then(data => {
-                    if (data && data.giocatori && data.giocatori.length > 0) {
-                        data.giocatori.forEach(cloudG => {
-                            let locG = DB.giocatori.find(x => x.id === cloudG.id || x.nome.toLowerCase() === cloudG.nome.toLowerCase());
-                            if (!locG) {
-                                DB.giocatori.push(cloudG);
-                            } else {
-                                locG.foto = cloudG.foto || locG.foto;
-                                locG.ruolo = cloudG.ruolo || locG.ruolo;
-                                if (cloudG.paese) locG.paese = cloudG.paese;
-                            }
-                        });
-
-                        if (data.storico && data.storico.length > 0) {
-                            DB.storico = data.storico;
-                        }
-
-                        if (data.campi && data.campi.length > 0) {
-                            DB.campi = data.campi;
-                        }
-
-                        if (data.matchAttivo !== undefined) {
-                            DB.matchAttivo = data.matchAttivo;
-                        }
+                    if (data && Array.isArray(data.giocatori) && data.giocatori.length > 0) {
+                        // Il Cloud è la fonte di verità primaria per tutti i dispositivi
+                        DB.giocatori = data.giocatori;
+                        if (Array.isArray(data.storico)) DB.storico = data.storico;
+                        if (Array.isArray(data.campi) && data.campi.length > 0) DB.campi = data.campi;
+                        if (data.matchAttivo !== undefined) DB.matchAttivo = data.matchAttivo;
+                        if (data.sondaggi) DB.sondaggi = data.sondaggi;
+                        if (data.votiMVP !== undefined) DB.votiMVP = data.votiMVP;
+                        if (data.ultimoAggiornamento) DB.ultimoAggiornamento = data.ultimoAggiornamento;
 
                         sanificaDatabase();
                         ricalcolaStatisticheGlobali();
+                        localStorage.setItem('fantaHubV10', JSON.stringify(DB));
+                        localStorage.setItem('fantaHubV9', JSON.stringify(DB));
                         aggiornaUI();
-                        console.log("Cloud sync completato con successo.");
+                        setCloudStatus('online');
+                        if (mostraNotifica) showToast("Dati aggiornati dal Cloud!");
+                    } else {
+                        setCloudStatus('online');
                     }
                 })
                 .catch(err => {
                     console.warn("Cloud offline, uso dati locali:", err);
+                    setCloudStatus('offline');
                     sanificaDatabase();
                     ricalcolaStatisticheGlobali();
                     aggiornaUI();
                 });
-        }
+        };
 
         function salvaSuCloud() {
+            setCloudStatus('syncing');
             fetch(SCRIPT_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2687,11 +2806,17 @@
             .then(res => res.json())
             .then(result => {
                 if (result.status === 'success') {
+                    DB.ultimoAggiornamento = result.timestamp || Date.now();
+                    setCloudStatus('online');
                     showToast("Sincronizzato con il Cloud!");
+                } else {
+                    setCloudStatus('offline');
+                    showToast("Errore salvataggio Cloud", "error");
                 }
             })
             .catch(err => {
                 console.error("Errore salvataggio Cloud:", err);
+                setCloudStatus('offline');
             });
         }
 
@@ -2700,23 +2825,15 @@
         };
 
         function salvaDB() {
+            localStorage.setItem('fantaHubV10', JSON.stringify(DB));
             localStorage.setItem('fantaHubV9', JSON.stringify(DB));
-            localStorage.setItem('fantaHubV8', JSON.stringify(DB));
             salvaSuCloud();
         }
 
         window.onload = function() {
-            caricaDatiDaGoogle();
             aggiornaUI();
+            caricaDatiDaGoogle(false);
         };
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').then(reg => {
-                    reg.update();
-                }).catch(err => console.log('SW offline ready'));
-            });
-        }
     </script>
 </body>
 </html>
